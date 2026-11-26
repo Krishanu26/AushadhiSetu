@@ -1,0 +1,274 @@
+{
+  "info": {
+    "name": "AushadhiSetu API (Local CSV Files)",
+    "description": "Portfolio demo API collection. Set baseUrl to http://localhost:8080 and use the seeded demo accounts. The login requests save the returned bearer token to the collection variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "batchId",
+      "value": "REPLACE_WITH_BATCH_OBJECT_ID"
+    },
+    {
+      "key": "reservationId",
+      "value": "REPLACE_WITH_RESERVATION_OBJECT_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health and public catalogue",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health"
+          }
+        },
+        {
+          "name": "Medicine catalogue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog/medicines?q=paracetamol"
+          }
+        },
+        {
+          "name": "Medicine availability in Siliguri",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/catalog/availability?q=paracetamol&city=Siliguri"
+          }
+        },
+        {
+          "name": "Verified demo pharmacies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pharmacies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient journey",
+      "item": [
+        {
+          "name": "Patient login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@aushadhi.in\",\n  \"password\": \"Patient@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Patient dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          }
+        },
+        {
+          "name": "My reservations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reservations/mine"
+          }
+        },
+        {
+          "name": "Create reservation (choose an in-stock non-prescription batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"batchId\": \"{{batchId}}\",\n  \"quantity\": 1,\n  \"note\": \"Postman demo reservation\"\n}"
+            },
+            "url": "{{baseUrl}}/api/reservations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pharmacy journey",
+      "item": [
+        {
+          "name": "Pharmacy login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pharmacy@aushadhi.in\",\n  \"password\": \"Pharmacy@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "My inventory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/inventory/mine"
+          }
+        },
+        {
+          "name": "My reservation queue",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/reservations/pharmacy"
+          }
+        },
+        {
+          "name": "Pharmacy stock activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/dashboard/activity"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administrator journey",
+      "item": [
+        {
+          "name": "Administrator login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@aushadhi.in\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Network dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/dashboard/summary"
+          }
+        },
+        {
+          "name": "System stock movement activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/dashboard/activity"
+          }
+        }
+      ]
+    }
+  ]
+}

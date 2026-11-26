@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: aushadhisetu-api
+  jackson:
+    time-zone: Asia/Kolkata
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+app:
+  storage:
+    csv-directory: ${CSV_DATA_DIR:./data}
+  jwt:
+    # Replace this development secret before deploying.
+    secret: ${JWT_SECRET:dev-only-change-this-secret-to-a-long-random-value-123456789}
+    expiration-minutes: 720
+  cors:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+logging:
+  level:
+    in.aushadhisetu: INFO
+    org.springframework.security: WARN
